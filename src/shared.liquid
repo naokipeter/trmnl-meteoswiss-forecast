@@ -137,6 +137,26 @@
 {% endif %}
 {% endtemplate %}
 
+<!-- Shown instead of the forecast if MeteoSwiss has no data for the post code (or is not reachable) -->
+{% template no_forecast %}
+<div class="layout layout--col layout--center gap--small">
+  {% case locale %}
+  {% when "de" %}
+  <span class="title text--center">Keine Prognose für {{ post_code }}</span>
+  <span class="description text--center">Versuche eine Postleitzahl in der Nähe, z. B. 3011 statt 3000.</span>
+  {% when "fr" %}
+  <span class="title text--center">Pas de prévisions pour {{ post_code }}</span>
+  <span class="description text--center">Essayez un code postal voisin, p. ex. 3011 au lieu de 3000.</span>
+  {% when "it" %}
+  <span class="title text--center">Nessuna previsione per {{ post_code }}</span>
+  <span class="description text--center">Prova un codice postale vicino, ad es. 3011 invece di 3000.</span>
+  {% else %}
+  <span class="title text--center">No forecast for {{ post_code }}</span>
+  <span class="description text--center">Try a nearby post code, e.g. 3011 instead of 3000.</span>
+  {% endcase %}
+</div>
+{% endtemplate %}
+
 <!-- Official name in the language of the locale, English as fallback -->
 {% template title_bar %}
 {% assign lang = locale | slice: 0, 2 | downcase %}

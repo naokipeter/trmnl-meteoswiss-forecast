@@ -1,3 +1,6 @@
+{% if days.size == 0 %}
+  {% render "no_forecast", post_code: post_code, locale: locale %}
+{% else %}
 <div class="layout layout--row layout--stretch-x">
   <div class="grid grid--cols-{{ days.size }} w--full">
     {% for day in days %}
@@ -10,6 +13,7 @@
     {% endfor %}
   </div>
 </div>
+{% endif %}
 {% if show_title_bar %}
   {% render "title_bar", post_code: post_code, locale: locale %}
 {% endif %}

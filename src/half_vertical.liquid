@@ -1,3 +1,6 @@
+{% if days.size == 0 %}
+  {% render "no_forecast", post_code: post_code, locale: locale %}
+{% else %}
 <div class="layout layout--col layout--stretch">
   <div class="flex flex--col flex--evenly h--full w--full">
     {% render "now_row", current: now, locale: locale, day_size: "value--xsmall lg:value--small lg:portrait:value--xsmall", icon_size: "w--14 h--14 lg:w--24 lg:h--24 lg:portrait:w--16 lg:portrait:h--16", temp_size: "value--small lg:value--base lg:portrait:value--small" %}
@@ -22,6 +25,7 @@
     {% endfor %}
   </div>
 </div>
+{% endif %}
 {% if show_title_bar %}
   {% render "title_bar", post_code: post_code, locale: locale %}
 {% endif %}
