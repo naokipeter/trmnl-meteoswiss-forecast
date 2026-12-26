@@ -2,6 +2,8 @@
 
 A clean daily weather forecast for any Swiss post code on your [TRMNL](https://trmnl.com) e-paper display, based on data from MeteoSwiss (MeteoSchweiz, MétéoSuisse, MeteoSvizzera).
 
+![The four layouts: full, half vertical, half horizontal and quadrant](docs/layouts.png)
+
 - Weather, highest and lowest temperature and precipitation for up to 6 days
 - Current weather in the half vertical layout, and in the full layout on large screens
 - All four layouts, on TRMNL OG and TRMNL X, in landscape and portrait
@@ -14,7 +16,7 @@ In the half horizontal layout, precipitation is left out to keep it easy to read
 
 | Setting | What it does |
 |---|---|
-| Post code | Swiss post code (4 digits) |
+| Post code | Swiss post code (4 digits). A few general codes such as 3000 or 1000 have no forecast; use a nearby one, e.g. 3011. |
 | Show title bar? | Bar at the bottom with the name MeteoSwiss and the post code |
 | Show current weather? | Current temperature and weather symbol |
 | Maximum number of forecast days | 1 to 6 |
