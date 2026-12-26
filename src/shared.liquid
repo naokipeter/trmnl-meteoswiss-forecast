@@ -105,18 +105,18 @@
 {% template now_row %}
 {% if current %}
 <div class="{{ visibility }} w--full">
-  <div class="grid grid--cols-4">
-    <div class="col col--center">
+  <div class="grid {% if wide_temps %}grid--cols-10{% else %}grid--cols-4{% endif %}">
+    <div class="col{% if wide_temps %} col--span-3{% endif %} col--center">
       <div class="value {{ day_size }}">{% render "now_label", locale: locale %}</div>
       <div class="value {{ time_size | default: day_size }} text--gray-40 1bit:text--black">{{ current.time }}</div>
     </div>
-    <div class="col col--center">
+    <div class="col{% if wide_temps %} col--span-2{% endif %} col--center">
       {% render "weather_icon", condition: current.condition, size: icon_size %}
     </div>
-    <div class="col col--center">
+    <div class="col{% if wide_temps %} col--span-3{% endif %} col--center">
       <div class="value {{ temp_size }}">{{ current.temperature }}°</div>
     </div>
-    <div class="col"></div>
+    <div class="col{% if wide_temps %} col--span-2{% endif %}"></div>
   </div>
   <div class="divider mt--1 lg:mt--2"></div>
 </div>

@@ -21,22 +21,22 @@
   </div>
   <div class="w--full h--full px--4 landscape:hidden">
   <div class="flex flex--col flex--evenly h--full w--full">
-    {% render "now_row", current: now, locale: locale, visibility: "hidden lg:block", day_size: "value--small lg:value--base", time_size: "value--xsmall lg:value--small", icon_size: "w--20 h--20 lg:w--32 lg:h--32", temp_size: "value--base lg:value--large" %}
+    {% render "now_row", wide_temps: true, current: now, locale: locale, visibility: "hidden lg:block", day_size: "value--small lg:value--base", time_size: "value--xsmall lg:value--small", icon_size: "w--20 h--20 lg:w--32 lg:h--32", temp_size: "value--base lg:value--large" %}
     {% for day in days %}
-    <div class="grid grid--cols-4">
-      <div class="col col--center">
+    <div class="grid grid--cols-10">
+      <div class="col col--span-3 col--center">
         <div class="value value--small lg:value--base">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
         {% if show_date_line %}
         <div class="value value--xsmall lg:value--small text--gray-40 1bit:text--black">{{ day.datetime | l_date: "%d. %b", locale }}</div>
         {% endif %}
       </div>
-      <div class="col col--center">
+      <div class="col col--span-2 col--center">
         {% render "weather_icon", condition: day.condition, size: "w--20 h--20 lg:w--32 lg:h--32" %}
       </div>
-      <div class="col col--center">
-        <div class="value value--small lg:value--base">{{ day.templow | round }}° | {{ day.temperature | round }}°</div>
+      <div class="col col--span-3 col--center">
+        <div class="w--min-36 value value--small lg:value--base">{{ day.templow | round }}° | {{ day.temperature | round }}°</div>
       </div>
-      <div class="col col--center">
+      <div class="col col--span-2 col--center">
         {% render "precipitation", amount: day.precipitation, icon_size: "w--6 h--6 lg:w--8 lg:h--8", value_size: "value--small lg:value--base" %}
       </div>
     </div>
