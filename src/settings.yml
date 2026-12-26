@@ -1,0 +1,95 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: "{\"forecast\": [\r\n  {\r\n    \"datetime\": \"2025-07-25\",\r\n    \"condition\": \"sunny\",\r\n    \"temperature\": 22,\r\n    \"templow\": 15,\r\n    \"precipitation\": 3.9\r\n  },\r\n  {\r\n    \"datetime\": \"2025-07-26\",\r\n    \"condition\": \"rainy\",\r\n    \"temperature\": 21,\r\n    \"templow\": 15,\r\n    \"precipitation\": 13.2\r\n  },\r\n  {\r\n    \"datetime\": \"2025-07-27\",\r\n    \"condition\": \"lightning-rainy\",\r\n    \"temperature\": 21,\r\n    \"templow\": 16,\r\n    \"precipitation\": 13.4\r\n  },\r\n  {\r\n    \"datetime\": \"2025-07-28\",\r\n    \"condition\": \"pouring\",\r\n    \"temperature\": 18,\r\n    \"templow\": 14,\r\n    \"precipitation\": 18.2\r\n  },\r\n  {\r\n    \"datetime\": \"2025-07-29\",\r\n    \"condition\": \"partlycloudy\",\r\n    \"temperature\": 21,\r\n    \"templow\": 13,\r\n    \"precipitation\": 2.3\r\n  }\r\n]}"
+polling_verb: get
+framework_version: 3.4.8
+serverless_language: node
+refresh_interval_floor: '30'
+polling_url: https://app-prod-ws.meteoswiss-app.ch/v1/plzDetail?plz={{ post_code }}00
+polling_headers: 'Accept: application/json'
+polling_body: ''
+id: 587802
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+custom_fields:
+- keyname: about_plugin
+  field_type: author_bio
+  name: About This Plugin
+  category: environment,life
+  email_address: naoki.l.peter@gmail.com
+  description: 'A clean daily weather forecast for any post code in Switzerland, based on data from MeteoSwiss (MeteoSchweiz, MétéoSuisse, MeteoSvizzera). See the expected weather, highest and lowest temperature and precipitation for up to six days at a glance. No account, API key or home server needed.<br/><br/> Setup: enter your four-digit post code, choose German, French, Italian or English, and save.<br/><br/> Options: show or hide the current weather, the title bar and the dates, pick a date format, and choose how many days to display. The current weather appears in the half vertical layout, and in the full layout on large screens. Precipitation amounts are left out in the half horizontal layout to keep it easy to read.<br/><br/> Screens: all four layouts work on TRMNL OG and TRMNL X, in landscape and portrait.<br/><br/> Source: MeteoSwiss. This is an independent, unofficial plugin. It is not affiliated with or endorsed by MeteoSwiss.'
+- keyname: post_code
+  field_type: string
+  name: Post code
+  description: Swiss post code (4 digits), e.g. 3011 for Bern
+  placeholder: '3011'
+  default: '3011'
+  maxlength: 4
+- keyname: show_title_bar
+  field_type: select
+  name: Show title bar?
+  description: Gray bar at the bottom with the name MeteoSwiss (in the chosen language) and the post code
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'yes'
+- keyname: show_current
+  field_type: select
+  name: Show current weather?
+  description: Shown in Half Vertical, and in Full on large screens (TRMNL X).
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'yes'
+- keyname: element_count
+  field_type: select
+  options:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  default: '5'
+  name: Maximum number of forecast days
+- keyname: date_format
+  field_type: select
+  options:
+  - Mon
+  - Monday
+  - 07/28
+  - 28/07
+  - Jul 28
+  - July 28
+  - 28 Jul
+  - 28. Jul
+  - 28. July
+  - Mon, 28/07
+  - Mon, 07/28
+  - Mon, Jul 28
+  - Mon, 28 Jul
+  - Mon, 28. Jul
+  default: mon
+  name: Date Format
+- keyname: show_date_line
+  field_type: select
+  name: Show second line with date?
+  description: Full and Half Vertical only. Used when the date format is Mon or Monday.
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'yes'
+- keyname: locale
+  field_type: select
+  name: Language
+  options:
+  - Deutsch: de
+  - Français: fr
+  - Italiano: it
+  - English: en
+  default: en
+name: MeteoSwiss Forecast (MeteoSchweiz)
+description: Daily forecast for your post code
+refresh_interval: 30

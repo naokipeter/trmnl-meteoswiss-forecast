@@ -1,0 +1,15 @@
+<div class="layout layout--row layout--stretch-x">
+  <div class="grid grid--cols-{{ days.size }} w--full">
+    {% for day in days %}
+    <div class="flex flex--col flex--center-x">
+      <div class="title title--small lg:title--large text--center">{% render "day_name", first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
+      {% render "weather_icon", condition: day.condition, size: "w--20 h--20 lg:w--28 lg:h--28" %}
+      <div class="value value--small lg:value--large text--center">{{ day.temperature | round }}°</div>
+      <div class="value value--small lg:value--large text--gray-40 text--center">{{ day.templow | round }}°</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% if show_title_bar %}
+  {% render "title_bar", post_code: post_code, locale: locale %}
+{% endif %}
