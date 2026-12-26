@@ -10,7 +10,7 @@ A clean daily weather forecast for any Swiss post code on your [TRMNL](https://t
 - German, French, Italian and English
 - No account, API key or home server needed
 
-In the half horizontal layout, precipitation is left out to keep it easy to read.
+Precipitation is left out in the half horizontal layout, and in the half vertical and quadrant layouts on TRMNL OG in portrait, to keep them easy to read.
 
 ## Settings
 
