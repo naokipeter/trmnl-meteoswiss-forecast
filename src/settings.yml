@@ -28,21 +28,15 @@ custom_fields:
   default: '3011'
   maxlength: 4
 - keyname: show_title_bar
-  field_type: select
+  field_type: boolean
   name: Show title bar?
   description: Gray bar at the bottom with the name MeteoSwiss (in the chosen language) and the post code
-  options:
-  - 'Yes'
-  - 'No'
-  default: 'yes'
+  default: true
 - keyname: show_current
-  field_type: select
+  field_type: boolean
   name: Show current weather?
   description: Shown in Half Vertical, and in Full on large screens (TRMNL X).
-  options:
-  - 'Yes'
-  - 'No'
-  default: 'yes'
+  default: true
 - keyname: element_count
   field_type: select
   options:
@@ -74,13 +68,10 @@ custom_fields:
   default: mon
   name: Date Format
 - keyname: show_date_line
-  field_type: select
+  field_type: boolean
   name: Show second line with date?
   description: Full and Half Vertical only. Used when the date format is Mon or Monday.
-  options:
-  - 'Yes'
-  - 'No'
-  default: 'yes'
+  default: true
 - keyname: locale
   field_type: select
   name: Language

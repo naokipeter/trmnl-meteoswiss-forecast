@@ -10,11 +10,13 @@
 {% assign days = forecast | slice: 0, element_count %}
 {% assign post_code = settings.post_code %}
 {% assign now = current %}
-{% if settings.show_current == "no" %}
+{% assign show_current_value = settings.show_current | append: "" %}
+{% if show_current_value == "false" or show_current_value == "no" %}
   {% assign now = nil %}
 {% endif %}
 {% assign show_title_bar = true %}
-{% if settings.show_title_bar == "no" %}
+{% assign show_title_bar_value = settings.show_title_bar | append: "" %}
+{% if show_title_bar_value == "false" or show_title_bar_value == "no" %}
   {% assign show_title_bar = false %}
 {% endif %}
 
@@ -55,7 +57,8 @@
 <!-- Second line with the date (Full and Half Vertical): optional, and only if the date format itself shows just the weekday -->
 {% assign show_date_line = false %}
 {% if date_format_str == "%a" or date_format_str == "%A" %}
-  {% unless trmnl.plugin_settings.custom_fields_values.show_date_line == "no" %}
+  {% assign show_date_line_value = settings.show_date_line | append: "" %}
+  {% unless show_date_line_value == "false" or show_date_line_value == "no" %}
     {% assign show_date_line = true %}
   {% endunless %}
 {% endif %}
