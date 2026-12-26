@@ -3,23 +3,23 @@
 {% else %}
 <div class="layout layout--col layout--stretch">
   <div class="flex flex--col flex--evenly h--full w--full">
-    {% render "now_row", current: now, locale: locale, day_size: "value--xsmall lg:value--small lg:portrait:value--xsmall", icon_size: "w--14 h--14 lg:w--24 lg:h--24 lg:portrait:w--16 lg:portrait:h--16", temp_size: "value--small lg:value--base lg:portrait:value--small" %}
+    {% render "now_row", current: now, locale: locale, day_size: "value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall", icon_size: "w--14 h--14 portrait:w--10 portrait:h--10 lg:w--24 lg:h--24 lg:portrait:w--16 lg:portrait:h--16", temp_size: "value--small lg:value--base lg:portrait:value--small" %}
     {% for day in days %}
-    <div class="grid grid--cols-4">
-      <div class="col col--center">
-        <div class="value value--xsmall lg:value--small lg:portrait:value--xsmall">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
+    <div class="grid grid--cols-4 portrait:grid--cols-10 lg:portrait:grid--cols-4">
+      <div class="col portrait:col--span-4 lg:portrait:col--span-1 col--center">
+        <div class="value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
         {% if show_date_line %}
-        <div class="value value--xsmall lg:value--small lg:portrait:value--xsmall text--gray-40 1bit:text--black">{{ day.datetime | l_date: "%d. %b", locale }}</div>
+        <div class="value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall text--gray-40 1bit:text--black">{{ day.datetime | l_date: "%d. %b", locale }}</div>
         {% endif %}
       </div>
-      <div class="col col--center">
-        {% render "weather_icon", condition: day.condition, size: "w--14 h--14 lg:w--24 lg:h--24 lg:portrait:w--16 lg:portrait:h--16" %}
+      <div class="col portrait:col--span-2 lg:portrait:col--span-1 col--center">
+        {% render "weather_icon", condition: day.condition, size: "w--14 h--14 portrait:w--10 portrait:h--10 lg:w--24 lg:h--24 lg:portrait:w--16 lg:portrait:h--16" %}
       </div>
-      <div class="col col--center">
-        <div class="w--min-28 lg:w--min-36 lg:portrait:w--min-28 value value--xsmall lg:value--small lg:portrait:value--xsmall">{{ day.templow | round }}° | {{ day.temperature | round }}°</div>
+      <div class="col portrait:col--span-4 lg:portrait:col--span-1 col--center">
+        <div class="w--min-28 lg:w--min-36 lg:portrait:w--min-28 value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall">{{ day.templow | round }}° | {{ day.temperature | round }}°</div>
       </div>
-      <div class="col col--center">
-        {% render "precipitation", amount: day.precipitation, icon_size: "w--5 h--5 lg:w--6 lg:h--6", value_size: "value--xsmall lg:value--small lg:portrait:value--xsmall" %}
+      <div class="col portrait:hidden lg:portrait:flex col--center">
+        {% render "precipitation", amount: day.precipitation, icon_size: "w--5 h--5 lg:w--6 lg:h--6", value_size: "value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall" %}
       </div>
     </div>
     {% endfor %}
