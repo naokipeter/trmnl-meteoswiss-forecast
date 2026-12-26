@@ -25,7 +25,7 @@
     {% for day in days %}
     <div class="grid grid--cols-4">
       <div class="col col--center">
-        <div class="value value--small lg:value--base">{% render "day_name", first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
+        <div class="value value--small lg:value--base">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
         {% if show_date_line %}
         <div class="value value--xsmall lg:value--small text--gray-40 1bit:text--black">{{ day.datetime | l_date: "%d. %b", locale }}</div>
         {% endif %}
