@@ -114,7 +114,7 @@
       {% render "weather_icon", condition: current.condition, size: icon_size %}
     </div>
     <div class="col{% if wide_temps %} col--span-3{% else %} portrait:col--span-4 lg:portrait:col--span-1{% endif %} col--center">
-      <div class="value {{ temp_size }}">{{ current.temperature }}°</div>
+      <div class="portrait:self--center portrait:text--center value {{ temp_size }}">{{ current.temperature }}°</div>
     </div>
     <div class="col{% if wide_temps %} col--span-2{% else %} portrait:hidden lg:portrait:flex{% endif %}"></div>
   </div>
