@@ -45,20 +45,25 @@ MeteoSwiss uses 42 [weather symbols](https://www.meteoswiss.admin.ch/weather/wea
 | Sun | Sunny, high clouds | 1, 26 |
 | Sun and cloud | Mostly or partly sunny, changing clouds | 2–4 |
 | Cloud | Overcast | 5, 35 |
-| Fog | Fog, high fog | 27, 28 |
-| Rain | Showers, light rain or rain at times | 6, 9, 14, 17, 29, 32, 33 |
+| Sun behind haze | High fog | 27 |
+| Fog | Fog | 28 |
+| Sun with rain | Some rain showers | 6, 9, 29, 32 |
+| Rain | Light rain, rain at times, frequent showers | 14, 17, 33 |
 | Heavy rain | Persistent rain | 20 |
 | Sleet | Mixed rain and snow | 7, 10, 15, 18, 21, 31 |
-| Snow | Snow, also with thunderstorms | 8, 11, 16, 19, 22, 30, 34, 37, 39, 42 |
-| Lightning | Thunderstorms without rain | 12, 40, 41 |
+| Sun with snow | Some snow showers | 8, 11, 30 |
+| Snow | Light snow, snow at times, frequent showers, also with thunderstorms | 16, 19, 34, 37, 39, 42 |
+| Heavy snow | Persistent snow | 22 |
+| Sun with lightning | Slight risk of thunderstorms, not fully overcast | 12, 41 |
+| Lightning | Slight risk of thunderstorms, very cloudy | 40 |
 | Lightning and rain | Thunderstorms with rain | 13, 23–25, 36, 38 |
 
-Night symbols have the same number plus 100. A clear night (101) shows a moon, a partly cloudy night (102–104) a moon with a cloud, and high clouds at night (126) a cloud.
+Night symbols have the same number plus 100. At night, the sun is replaced by a moon (101–104) or left out, and high clouds (126) show as a cloud.
 
 ## Credits
 
 - Weather data: **Source: MeteoSwiss**
 - Weather icons: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Pictogrammers), Apache License 2.0
-- Mapping of symbol codes: based on [homeassistant-meteoswiss](https://github.com/Rudd-O/homeassistant-meteoswiss), checked against the MeteoSwiss list and corrected
+- Meaning of the symbol numbers: [MeteoSwiss](https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/weather-symbols.html)
 
 This is an independent, unofficial plugin. It is not affiliated with or endorsed by MeteoSwiss.
