@@ -63,6 +63,12 @@
   {% endunless %}
 {% endif %}
 
+<!-- Format of that second line: German puts a period after the day -->
+{% assign date_line_str = "%-d %b" %}
+{% if locale == "de" %}
+  {% assign date_line_str = "%-d. %b" %}
+{% endif %}
+
 <!-- Weather icon (Material Design Icons, embedded). condition comes from the Serverless script -->
 {% template weather_icon %}
 <svg class="{{ size }}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.4" overflow="visible">

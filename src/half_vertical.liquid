@@ -9,7 +9,7 @@
       <div class="col portrait:col--span-4 lg:portrait:col--span-1 col--center">
         <div class="value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
         {% if show_date_line %}
-        <div class="value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall text--gray-40 1bit:text--black">{{ day.datetime | l_date: "%d. %b", locale }}</div>
+        <div class="value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall text--gray-40 1bit:text--black">{{ day.datetime | l_date: date_line_str, locale }}</div>
         {% endif %}
       </div>
       <div class="col portrait:col--span-2 lg:portrait:col--span-1 col--center">
