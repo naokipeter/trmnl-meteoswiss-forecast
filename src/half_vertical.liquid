@@ -16,7 +16,7 @@
         {% render "weather_icon", condition: day.condition, size: "w--14 h--14 portrait:w--10 portrait:h--10 lg:w--24 lg:h--24 lg:portrait:w--16 lg:portrait:h--16" %}
       </div>
       <div class="col portrait:col--span-4 lg:portrait:col--span-1 col--center">
-        <div class="w--min-28 lg:w--min-36 lg:portrait:w--min-28 value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall">{{ day.templow | round }}° | {{ day.temperature | round }}°</div>
+        <div class="w--min-28 lg:w--min-36 lg:portrait:w--min-28 value value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall">{{ day.templow | round }}° <span class="text--gray-40 1bit:text--black">|</span> {{ day.temperature | round }}°</div>
       </div>
       <div class="col portrait:hidden lg:portrait:flex col--center">
         {% render "precipitation", amount: day.precipitation, icon_size: "w--5 h--5 lg:w--6 lg:h--6", value_size: "value--xsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall" %}

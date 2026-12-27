@@ -34,7 +34,7 @@
         {% render "weather_icon", condition: day.condition, size: "w--20 h--20 lg:w--32 lg:h--32" %}
       </div>
       <div class="col col--span-3 col--center">
-        <div class="w--min-36 value value--small lg:value--base">{{ day.templow | round }}° | {{ day.temperature | round }}°</div>
+        <div class="w--min-36 value value--small lg:value--base">{{ day.templow | round }}° <span class="text--gray-40 1bit:text--black">|</span> {{ day.temperature | round }}°</div>
       </div>
       <div class="col col--span-2 col--center">
         {% render "precipitation", amount: day.precipitation, icon_size: "w--6 h--6 lg:w--8 lg:h--8", value_size: "value--small lg:value--base" %}
