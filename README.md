@@ -36,10 +36,29 @@ A small serverless script (Node) turns the response into a short list of days an
 
 This endpoint is not documented, so it can change or stop working at any time. MeteoSwiss also publishes its local forecasts as [open data](https://opendatadocs.meteoswiss.ch/e-forecast-data/e4-local-forecast-data), currently as bulk files covering all locations. Moving to an official source for single locations is planned once one is available.
 
+## Weather symbols
+
+MeteoSwiss uses 42 [weather symbols](https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/weather-symbols.html). This plugin groups them into fewer, simpler icons that stay readable on e-paper, so an icon can differ from the one in the MeteoSwiss app.
+
+| Icon | Used for | MeteoSwiss symbols |
+|---|---|---|
+| Sun | Sunny, high clouds | 1, 26 |
+| Sun and cloud | Mostly or partly sunny, changing clouds | 2–4 |
+| Cloud | Overcast | 5, 35 |
+| Fog | Fog, high fog | 27, 28 |
+| Rain | Showers, light rain or rain at times | 6, 9, 14, 17, 29, 32, 33 |
+| Heavy rain | Persistent rain | 20 |
+| Sleet | Mixed rain and snow | 7, 10, 15, 18, 21, 31 |
+| Snow | Snow, also with thunderstorms | 8, 11, 16, 19, 22, 30, 34, 37, 39, 42 |
+| Lightning | Thunderstorms without rain | 12, 40, 41 |
+| Lightning and rain | Thunderstorms with rain | 13, 23–25, 36, 38 |
+
+Night symbols have the same number plus 100. A clear night (101) shows a moon, a partly cloudy night (102–104) a moon with a cloud, and high clouds at night (126) a cloud.
+
 ## Credits
 
 - Weather data: **Source: MeteoSwiss**
 - Weather icons: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Pictogrammers), Apache License 2.0
-- Mapping of symbol codes: based on [homeassistant-meteoswiss](https://github.com/Rudd-O/homeassistant-meteoswiss)
+- Mapping of symbol codes: based on [homeassistant-meteoswiss](https://github.com/Rudd-O/homeassistant-meteoswiss), checked against the MeteoSwiss list and corrected
 
 This is an independent, unofficial plugin. It is not affiliated with or endorsed by MeteoSwiss.
