@@ -90,7 +90,7 @@
 
 <!-- Weekday, "today" for the first day. short: abbreviates "Aujourd'hui" in the narrow views -->
 {% template day_name %}
-{% if first and short and locale == "fr" %}Auj.{% elsif first %}{{ "today" | l_word: locale | capitalize }}{% else %}{{ date | l_date: date_format_str, locale }}{% endif %}
+{% if first and short and locale == "fr" %}Auj.{% elsif first %}{{ "today" | l_word: locale | capitalize }}{% else %}{% assign label = date | l_date: date_format_str, locale %}{% if locale == "fr" or locale == "it" %}{{ label | capitalize }}{% else %}{{ label }}{% endif %}{% endif %}
 {% endtemplate %}
 
 {% template precipitation %}
