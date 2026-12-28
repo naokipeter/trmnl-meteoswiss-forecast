@@ -1,9 +1,8 @@
-// Converts the MeteoSwiss app API response into the format used by the markup:
+// Converts the forecast from https://github.com/naokipeter/meteoswiss-data into the format used by the markup:
 // { datetime, condition, temperature, templow, precipitation }
 
 // MeteoSwiss symbol number -> condition (= icon in the weather_icon template).
 // Official list: https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/weather-symbols.html
-// Night symbols are the day number + 100 (see NIGHT). Unknown numbers are shown as "cloudy".
 const CONDITIONS = {
   1: 'sunny',             // sunny
   2: 'partlycloudy',      // mostly sunny
@@ -46,48 +45,19 @@ const CONDITIONS = {
   39: 'snowy',            // cloudy, thunderstorms and frequent snow showers
   40: 'lightning',        // very cloudy, slight risk of thunderstorms
   41: 'partly-lightning', // cloudy, slight risk of thunderstorms
-  42: 'snowy',            // very cloudy, thunderstorms and frequent snow showers
-  126: 'cloudy'           // high clouds at night
+  42: 'snowy'             // very cloudy, thunderstorms and frequent snow showers
 };
-
-// Icons with a sun -> icon at night
-const NIGHT = {
-  'sunny': 'clear-night',
-  'partlycloudy': 'partlycloudy-night',
-  'partly-rainy': 'rainy',
-  'partly-snowy': 'snowy',
-  'partly-lightning': 'lightning',
-  'hazy': 'fog'
-};
-
-function conditionFor(...codes) {
-  for (const code of codes) {
-    if (CONDITIONS[code]) return CONDITIONS[code];
-    const day = CONDITIONS[code - 100];
-    if (day) return NIGHT[day] || day;
-  }
-  return 'cloudy';
-}
-
-function currentFrom(now) {
-  if (!now || now.temperature == null) return null;
-  const time = new Date(now.time);
-  return {
-    condition: conditionFor(now.icon, now.iconV2),
-    temperature: now.temperature,
-    time: isNaN(time) ? '' : time.toLocaleTimeString('en-US', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-  };
-}
 
 async function run(input) {
   const days = Array.isArray(input.forecast) ? input.forecast : [];
+  // Skip days that are already over, in case the data is not from today
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
   return {
-    current: currentFrom(input.currentWeather),
-    forecast: days.map((day) => ({
-      datetime: day.dayDate,
-      condition: conditionFor(day.iconDay, day.iconDayV2),
-      temperature: day.temperatureMax,
-      templow: day.temperatureMin,
+    forecast: days.filter((day) => !(day.date < today)).map((day) => ({
+      datetime: day.date,
+      condition: CONDITIONS[day.symbol] || 'cloudy', // cloudy if the number is unknown
+      temperature: day.temperature_max,
+      templow: day.temperature_min,
       precipitation: day.precipitation
     }))
   };

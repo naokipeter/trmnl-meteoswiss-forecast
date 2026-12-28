@@ -3,25 +3,23 @@
 {% else %}
 <div class="layout layout--row layout--stretch-x">
   <div class="w--full portrait:hidden">
-  {% render "now_line", current: now, locale: locale, visibility: "hidden lg:block" %}
   <div class="grid grid--cols-{{ days.size }} w--full">
     {% for day in days %}
-    <div class="flex flex--col flex--center-x gap--xsmall {% unless now %}lg:gap--medium{% endunless %}">
+    <div class="flex flex--col flex--center-x gap--xsmall lg:gap--medium">
       <div class="title {% if days.size > 5 %}lg:title--large{% else %}lg:title--xlarge{% endif %} text--center">{% render "day_name", first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
       {% if show_date_line %}
       <div class="value value--xsmall lg:value--small text--gray-40 1bit:text--black text--center">{{ day.datetime | l_date: date_line_str, locale }}</div>
       {% endif %}
-      <div class="my--4 {% if now %}lg:my--6{% else %}lg:my--12{% endif %}">{% render "weather_icon", condition: day.condition, size: "w--24 h--24 lg:w--36 lg:h--36" %}</div>
+      <div class="my--4 lg:my--12">{% render "weather_icon", condition: day.condition, size: "w--24 h--24 lg:w--36 lg:h--36" %}</div>
       <div class="value value--large {% if days.size > 5 %}lg:value--xlarge{% else %}lg:value--xxlarge{% endif %} text--center">{{ day.temperature | round }}°</div>
       <div class="value value--large {% if days.size > 5 %}lg:value--xlarge{% else %}lg:value--xxlarge{% endif %} text--gray-40 text--center">{{ day.templow | round }}°</div>
-      <div class="mt--4 {% if now %}lg:mt--6{% else %}lg:mt--12{% endif %}">{% render "precipitation", amount: day.precipitation, icon_size: "w--5 h--5 lg:w--8 lg:h--8", value_size: "value--xsmall lg:value--base" %}</div>
+      <div class="mt--4 lg:mt--12">{% render "precipitation", amount: day.precipitation, icon_size: "w--5 h--5 lg:w--8 lg:h--8", value_size: "value--xsmall lg:value--base" %}</div>
     </div>
     {% endfor %}
   </div>
   </div>
   <div class="w--full h--full px--4 landscape:hidden">
   <div class="flex flex--col flex--evenly h--full w--full">
-    {% render "now_row", wide_temps: true, current: now, locale: locale, visibility: "hidden lg:block", day_size: "value--small lg:value--base", time_size: "value--xsmall lg:value--small", icon_size: "w--20 h--20 lg:w--32 lg:h--32", temp_size: "value--base lg:value--large" %}
     {% for day in days %}
     <div class="grid grid--cols-10">
       <div class="col col--span-3 col--center">
