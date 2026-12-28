@@ -76,6 +76,6 @@ custom_fields:
   - Italiano: it
   - English: en
   default: en
-name: MeteoSwiss Forecast (MeteoSchweiz)
-description: Daily forecast for your post code
+name: Swiss Weather Forecast
+description: 'Daily forecast, source: MeteoSwiss'
 refresh_interval: 30
