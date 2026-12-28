@@ -76,6 +76,6 @@ custom_fields:
   - Italiano: it
   - English: en
   default: en
-name: Swiss Weather Forecast
+name: MeteoSwiss Forecast
 description: 'Daily forecast, source: MeteoSwiss'
 refresh_interval: 30
