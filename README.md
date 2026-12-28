@@ -24,10 +24,10 @@ Precipitation is left out in the half horizontal layout, and in the half vertica
 
 ## How it works
 
-The data comes from the MeteoSwiss [open data](https://opendatadocs.meteoswiss.ch/e-forecast-data/e4-local-forecast-data), which is published as large files covering all locations. A separate project, [meteoswiss-data](https://github.com/naokipeter/meteoswiss-data), turns them into one small file per post code about once an hour. TRMNL polls that file:
+The data comes from the MeteoSwiss [open data](https://opendatadocs.meteoswiss.ch/e-forecast-data/e4-local-forecast-data), which is published as large files covering all locations. A separate project, [meteoswiss-data](https://github.com/swiss-weather-data/meteoswiss-data), turns them into one small file per post code about once an hour. TRMNL polls that file:
 
 ```
-https://naokipeter.github.io/meteoswiss-data/<post code>.json
+https://swiss-weather-data.github.io/meteoswiss-data/<post code>.json
 ```
 
 A small serverless script (Node) maps the MeteoSwiss symbol numbers to weather conditions. The Liquid templates draw the screen.
