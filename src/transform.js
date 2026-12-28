@@ -1,4 +1,4 @@
-// Converts the forecast from https://github.com/naokipeter/meteoswiss-data into the format used by the markup:
+// Converts the forecast from https://github.com/swiss-weather-data/meteoswiss-data into the format used by the markup:
 // { datetime, condition, temperature, templow, precipitation }
 
 // MeteoSwiss symbol number -> condition (= icon in the weather_icon template).
