@@ -7,7 +7,7 @@ polling_verb: get
 framework_version: 3.4.8
 serverless_language: node
 refresh_interval_floor: '30'
-polling_url: https://naokipeter.github.io/meteoswiss-data/{{ post_code }}.json
+polling_url: https://swiss-weather-data.github.io/meteoswiss-data/{{ post_code }}.json
 polling_headers: 'Accept: application/json'
 polling_body: ''
 id: 587802
