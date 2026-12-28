@@ -1,4 +1,4 @@
-# Swiss Weather Forecast for TRMNL
+# MeteoSwiss Forecast for TRMNL
 
 A clean daily weather forecast for any Swiss post code on your [TRMNL](https://trmnl.com) e-paper display, based on data from MeteoSwiss (MeteoSchweiz, MétéoSuisse, MeteoSvizzera).
 
