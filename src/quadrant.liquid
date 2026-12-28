@@ -2,21 +2,19 @@
   {% render "no_forecast", post_code: post_code, locale: locale %}
 {% else %}
 <div class="layout layout--col layout--stretch">
-  <div class="flex flex--col flex--evenly h--full w--full">
+  <div class="day-list no-rain">
     {% for day in days %}
-    <div class="grid grid--cols-4 portrait:grid--cols-10 lg:portrait:grid--cols-4">
-      <div class="col portrait:col--span-4 lg:portrait:col--span-1 col--center">
-        <div class="value value--xxsmall lg:value--small lg:portrait:value--xsmall">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
-      </div>
-      <div class="col portrait:col--span-2 lg:portrait:col--span-1 col--center">
-        {% render "weather_icon", condition: day.condition, size: "w--6 h--6 lg:w--12 lg:h--12" %}
-      </div>
-      <div class="col portrait:col--span-4 lg:portrait:col--span-1 col--center">
-        <div class="portrait:self--center portrait:text--center w--min-28 lg:w--min-36 lg:portrait:w--min-28 value value--xxsmall lg:value--small lg:portrait:value--xsmall">{{ day.templow | round }}° <span class="text--gray-40 1bit:text--black">|</span> {{ day.temperature | round }}°</div>
-      </div>
-      <div class="col portrait:hidden lg:portrait:flex col--center">
-        {% render "precipitation", amount: day.precipitation, icon_size: "w--4 h--4 lg:w--6 lg:h--6", value_size: "value--xxsmall lg:value--small lg:portrait:value--xsmall" %}
-      </div>
+    <div>
+      <div class="value value--xxsmall lg:value--small lg:portrait:value--xsmall">{% render "day_name", short: true, first: forloop.first, date: day.datetime, date_format_str: date_format_str, locale: locale %}</div>
+    </div>
+    <div>
+      {% render "weather_icon", condition: day.condition, size: "w--6 h--6 lg:w--12 lg:h--12" %}
+    </div>
+    <div>
+      <div class="temperature text--center value value--xxsmall lg:value--small lg:portrait:value--xsmall">{{ day.templow | round }}° <span class="text--gray-40 1bit:text--black">|</span> {{ day.temperature | round }}°</div>
+    </div>
+    <div class="rain">
+      {% render "precipitation", amount: day.precipitation, icon_size: "w--4 h--4 lg:w--6 lg:h--6", value_size: "value--xxsmall lg:value--small lg:portrait:value--xsmall" %}
     </div>
     {% endfor %}
   </div>
