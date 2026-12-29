@@ -23,7 +23,7 @@ custom_fields:
 - keyname: post_code
   field_type: string
   name: Post code
-  description: Swiss post code (4 digits), e.g. 3011 for Bern. A few general codes such as 3000 or 1000 have no forecast.
+  description: Swiss post code (4 digits), e.g. 3011 for Bern.
   placeholder: '3011'
   default: '3011'
   maxlength: 4
