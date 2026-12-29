@@ -15,7 +15,7 @@ Precipitation is left out in the half horizontal layout, and in the half vertica
 
 | Setting | What it does |
 |---|---|
-| Post code | Swiss post code (4 digits). A few general codes such as 3000 or 1000 have no forecast; use a nearby one, e.g. 3011. |
+| Post code | Swiss post code (4 digits), e.g. 3011 for Bern. |
 | Show title bar? | Bar at the bottom with the name MeteoSwiss and the post code |
 | Maximum number of forecast days | 1 to 6 |
 | Date format | Weekday, date or both |
