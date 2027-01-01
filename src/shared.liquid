@@ -6,7 +6,7 @@
 {% if lang == "de" or lang == "fr" or lang == "it" %}
   {% assign locale = lang %}
 {% endif %}
-{% assign element_count = settings.element_count %}
+{% assign element_count = settings.element_count | default: 5 %}
 {% assign days = forecast | slice: 0, element_count %}
 {% assign post_code = settings.post_code %}
 {% assign show_title_bar = true %}
