@@ -48,6 +48,7 @@ custom_fields:
   options:
   - Mon
   - Monday
+  - Mon 28
   - 07/28
   - 28/07
   - Jul 28
@@ -55,11 +56,11 @@ custom_fields:
   - 28 Jul
   - 28. Jul
   - 28. July
-  - Mon, 28/07
-  - Mon, 07/28
-  - Mon, Jul 28
-  - Mon, 28 Jul
-  - Mon, 28. Jul
+  - Mon 28/07
+  - Mon 07/28
+  - Mon Jul 28
+  - Mon 28 Jul
+  - Mon 28. Jul
   default: mon
   name: Date Format
 - keyname: show_date_line
