@@ -21,30 +21,35 @@
     {% assign date_format_str = "%a" %}
   {% when "monday" %}
     {% assign date_format_str = "%A" %}
+  {% when "mon_28" %}
+    {% assign date_format_str = "%a %-d" %}
+    {% if locale == "de" %}
+      {% assign date_format_str = "%a %-d." %}
+    {% endif %}
   {% when "07/28" %}
     {% assign date_format_str = "%m/%d" %}
   {% when "28/07" %}
     {% assign date_format_str = "%d/%m" %}
   {% when "jul_28" %}
-    {% assign date_format_str = "%b %d" %}
+    {% assign date_format_str = "%b %-d" %}
   {% when "july_28" %}
-    {% assign date_format_str = "%B %d" %}
+    {% assign date_format_str = "%B %-d" %}
   {% when "28_jul" %}
-    {% assign date_format_str = "%d %b" %}
+    {% assign date_format_str = "%-d %b" %}
   {% when "28._jul" %}
-    {% assign date_format_str = "%d. %b" %}
+    {% assign date_format_str = "%-d. %b" %}
   {% when "28._july" %}
-    {% assign date_format_str = "%d. %B" %}
-  {% when "mon,_jul_28" %}
-    {% assign date_format_str = "%a, %b %-d" %}
-  {% when "mon,_28_jul" %}
-    {% assign date_format_str = "%a, %-d %b" %}
-  {% when "mon,_28._jul" %}
-    {% assign date_format_str = "%a, %-d. %b" %}
-  {% when "mon,_28/07" %}
-    {% assign date_format_str = "%a, %d/%m" %}
-  {% when "mon,_07/28" %}
-    {% assign date_format_str = "%a, %m/%d" %}
+    {% assign date_format_str = "%-d. %B" %}
+  {% when "mon_jul_28", "mon,_jul_28" %}
+    {% assign date_format_str = "%a %b %-d" %}
+  {% when "mon_28_jul", "mon,_28_jul" %}
+    {% assign date_format_str = "%a %-d %b" %}
+  {% when "mon_28._jul", "mon,_28._jul" %}
+    {% assign date_format_str = "%a %-d. %b" %}
+  {% when "mon_28/07", "mon,_28/07" %}
+    {% assign date_format_str = "%a %d/%m" %}
+  {% when "mon_07/28", "mon,_07/28" %}
+    {% assign date_format_str = "%a %m/%d" %}
   {% else %}
     {% assign date_format_str = "%a" %}
 {% endcase %}
